@@ -1,4 +1,4 @@
-# This is the assignment submission for DevOps role
+# PhotoShare - DevOps Implementation
 
 As asked in the assignment, I have kept this a simple photo sharing app, named PhotoShare, whch complies with both the requirements of the application being simple, and is complex enough to run an automated test for new pushed version of application.
 
@@ -20,6 +20,25 @@ We'll look into what services need to be pre-installed for running this applicat
 ### 3. How to run the application locally.
 ### 4. How to run tests.
 ### 5. How to build and run with Docker.
+
+Here I've simply given concrete instructions to implement this project in DOcker, including docker image building, running the container, port and environment configurations, etc.
+
+Commands to build the Docker image:
+
+    docker build -t photoshare:v1 .
+
+here the build part tells docker to build, -t tags the image as v1, you can adjust is as needed, the example has the image name as 'photoshare'.
+
+Command to run DOcker Container:
+Now that the image is built, assuming the earlier comand was executed properly; it's time to run that image in a docker container, this will actually allow us to access the application.
+
+    docker run -d -p 3000:3000 --name photoshare-container photoshare:v1
+
+Here, -d will keep the process running in background, can be excluded, -p specifies port 3000 of docker container to map to port 3000 of your, aka user's local machine.
+
+Application port is configured on port 3000, as mentioned earlier.
+
+
 ### 6. How to deploy using Kind/Minikube.
 ### 7. How the GitHub Actions workflow works.
 ### 8. Link or reference to the AWS deployment documentation.
