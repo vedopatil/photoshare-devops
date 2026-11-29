@@ -39,6 +39,19 @@ Here, -d will keep the process running in background, can be excluded, -p specif
 Application port is configured on port 3000, as mentioned earlier.
 
 
+
 ### 6. How to deploy using Kind/Minikube.
 ### 7. How the GitHub Actions workflow works.
+
+Simply put:
+
+            new code is pushed to the repository
+                                |
+                                V
+    as configured in workflow file, the code runs the Build and Test Job
+                                |
+                                V
+    where GH Actions, checks the repo, sets up node.js, installs dependencies, runs tests and builds Docker image
+
+
 ### 8. Link or reference to the AWS deployment documentation.

@@ -37,8 +37,8 @@ app.get('/', (req,res) => {
         <h1><i>PhotoShare</i></h1>
         
         <nav>
-            <a href="#home">Home</a>
-            <a href="#upload">Upload</a>
+            <a href="#home">Home</a> <padding= 50 px> | </padding>
+            <a href="#upload">Upload</a> <padding= 50 px> | </padding>
             <a href="#gallery">Show Uploads</a>
         </nav>
         
