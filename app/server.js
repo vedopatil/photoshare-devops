@@ -5,8 +5,11 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 
+const uploadDir = path.join(__dirname, 'uploads');
+fs.mkdirSync(uploadDir, { recursive: true });
+
 app.get('/', (req,res) => {
-    const files = fs.readdirSync(path.join(__dirname, 'uploads'));
+    const files = fs.readdirSync(uploadDir);
 
     const photos = files.map(file => `<img src="/uploads/${file}" width="200" style="margin:10px;">`).join('');
 
@@ -99,7 +102,7 @@ const upload = multer({
 });
 
 app.use('/uploads', 
-    express.static(path.join(__dirname, 'uploads')));
+    express.static(uploadDir));
 
 app.post('/upload', upload.single('photo'), (req, res) => {
     if (!req.file) {
