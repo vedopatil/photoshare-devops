@@ -1,0 +1,3 @@
+app/uploads/
+app/node_modules/
+.env
