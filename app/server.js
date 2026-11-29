@@ -71,7 +71,7 @@ app.get('/', (req,res) => {
 
 app.get('/health', (req,res) => {
     res.status(200).json({
-        status:'Ok',
+        status:'OK',
         application:'Photoshare'
     });
 });
@@ -108,6 +108,10 @@ app.post('/upload', upload.single('photo'), (req, res) => {
     res.redirect('/');
 })
 
+if (require.main === module) {
 app.listen(port, '0.0.0.0', () => {
     console.log(`Application, (PhotoShare) is running on port ${port}`);
 });
+}
+
+module.exports = app;
